@@ -1,0 +1,601 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		F83AF0482CD0F2F40070681D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F83AF02F2CD0F2F20070681D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F83AF0362CD0F2F20070681D;
+			remoteInfo = prj3_Friends_App;
+		};
+		F83AF0522CD0F2F40070681D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F83AF02F2CD0F2F20070681D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F83AF0362CD0F2F20070681D;
+			remoteInfo = prj3_Friends_App;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F83AF0372CD0F2F20070681D /* prj3_Friends_App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = prj3_Friends_App.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F83AF0472CD0F2F40070681D /* prj3_Friends_AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = prj3_Friends_AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F83AF0512CD0F2F40070681D /* prj3_Friends_AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = prj3_Friends_AppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F88F09512CECB2870089395C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F83AF0392CD0F2F20070681D /* prj3_Friends_App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = prj3_Friends_App;
+			sourceTree = "<group>";
+		};
+		F83AF04A2CD0F2F40070681D /* prj3_Friends_AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = prj3_Friends_AppTests;
+			sourceTree = "<group>";
+		};
+		F83AF0542CD0F2F40070681D /* prj3_Friends_AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = prj3_Friends_AppUITests;
+			sourceTree = "<group>";
+		};
+		FACB0C972D0C9D510058CF82 /* ViewModel */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		FACB0C9D2D0C9D8A0058CF82 /* API Clients */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "API Clients";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F83AF0342CD0F2F20070681D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF0442CD0F2F40070681D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF04E2CD0F2F40070681D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F83AF02E2CD0F2F20070681D = {
+			isa = PBXGroup;
+			children = (
+				F88F09512CECB2870089395C /* Info.plist */,
+				F83AF0392CD0F2F20070681D /* prj3_Friends_App */,
+				F83AF04A2CD0F2F40070681D /* prj3_Friends_AppTests */,
+				F83AF0542CD0F2F40070681D /* prj3_Friends_AppUITests */,
+				F83AF0382CD0F2F20070681D /* Products */,
+				FACB0C972D0C9D510058CF82 /* ViewModel */,
+				FACB0C9D2D0C9D8A0058CF82 /* API Clients */,
+			);
+			sourceTree = "<group>";
+		};
+		F83AF0382CD0F2F20070681D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F83AF0372CD0F2F20070681D /* prj3_Friends_App.app */,
+				F83AF0472CD0F2F40070681D /* prj3_Friends_AppTests.xctest */,
+				F83AF0512CD0F2F40070681D /* prj3_Friends_AppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F83AF0362CD0F2F20070681D /* prj3_Friends_App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F83AF05B2CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_App" */;
+			buildPhases = (
+				F83AF0332CD0F2F20070681D /* Sources */,
+				F83AF0342CD0F2F20070681D /* Frameworks */,
+				F83AF0352CD0F2F20070681D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F83AF0392CD0F2F20070681D /* prj3_Friends_App */,
+				FACB0C972D0C9D510058CF82 /* ViewModel */,
+				FACB0C9D2D0C9D8A0058CF82 /* API Clients */,
+			);
+			name = prj3_Friends_App;
+			packageProductDependencies = (
+			);
+			productName = prj3_Friends_App;
+			productReference = F83AF0372CD0F2F20070681D /* prj3_Friends_App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F83AF0462CD0F2F40070681D /* prj3_Friends_AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F83AF05E2CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_AppTests" */;
+			buildPhases = (
+				F83AF0432CD0F2F40070681D /* Sources */,
+				F83AF0442CD0F2F40070681D /* Frameworks */,
+				F83AF0452CD0F2F40070681D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F83AF0492CD0F2F40070681D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F83AF04A2CD0F2F40070681D /* prj3_Friends_AppTests */,
+			);
+			name = prj3_Friends_AppTests;
+			packageProductDependencies = (
+			);
+			productName = prj3_Friends_AppTests;
+			productReference = F83AF0472CD0F2F40070681D /* prj3_Friends_AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F83AF0502CD0F2F40070681D /* prj3_Friends_AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F83AF0612CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_AppUITests" */;
+			buildPhases = (
+				F83AF04D2CD0F2F40070681D /* Sources */,
+				F83AF04E2CD0F2F40070681D /* Frameworks */,
+				F83AF04F2CD0F2F40070681D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F83AF0532CD0F2F40070681D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F83AF0542CD0F2F40070681D /* prj3_Friends_AppUITests */,
+			);
+			name = prj3_Friends_AppUITests;
+			packageProductDependencies = (
+			);
+			productName = prj3_Friends_AppUITests;
+			productReference = F83AF0512CD0F2F40070681D /* prj3_Friends_AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F83AF02F2CD0F2F20070681D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					F83AF0362CD0F2F20070681D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					F83AF0462CD0F2F40070681D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = F83AF0362CD0F2F20070681D;
+					};
+					F83AF0502CD0F2F40070681D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = F83AF0362CD0F2F20070681D;
+					};
+				};
+			};
+			buildConfigurationList = F83AF0322CD0F2F20070681D /* Build configuration list for PBXProject "prj3_Friends_App" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F83AF02E2CD0F2F20070681D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CE4144442CDB8F8A00FCD69C /* XCRemoteSwiftPackageReference "KeychainAccess" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F83AF0382CD0F2F20070681D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F83AF0362CD0F2F20070681D /* prj3_Friends_App */,
+				F83AF0462CD0F2F40070681D /* prj3_Friends_AppTests */,
+				F83AF0502CD0F2F40070681D /* prj3_Friends_AppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F83AF0352CD0F2F20070681D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF0452CD0F2F40070681D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF04F2CD0F2F40070681D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F83AF0332CD0F2F20070681D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF0432CD0F2F40070681D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F83AF04D2CD0F2F40070681D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F83AF0492CD0F2F40070681D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F83AF0362CD0F2F20070681D /* prj3_Friends_App */;
+			targetProxy = F83AF0482CD0F2F40070681D /* PBXContainerItemProxy */;
+		};
+		F83AF0532CD0F2F40070681D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F83AF0362CD0F2F20070681D /* prj3_Friends_App */;
+			targetProxy = F83AF0522CD0F2F40070681D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F83AF0592CD0F2F40070681D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F83AF05A2CD0F2F40070681D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F83AF05C2CD0F2F40070681D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = prj3_Friends_App/prj3_Friends_App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"prj3_Friends_App/Preview Content\"";
+				DEVELOPMENT_TEAM = W5LPF6M2HH;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "prj3-Friends-App-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to allow you to take photos";
+				INFOPLIST_KEY_NSFileProviderDomainUsageDescription = "";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.fontys.prj324.group10;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F83AF05D2CD0F2F40070681D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = prj3_Friends_App/prj3_Friends_App.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"prj3_Friends_App/Preview Content\"";
+				DEVELOPMENT_TEAM = W5LPF6M2HH;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "prj3-Friends-App-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to allow you to take photos";
+				INFOPLIST_KEY_NSFileProviderDomainUsageDescription = "";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.fontys.prj324.group10;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F83AF05F2CD0F2F40070681D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "personal.prj3-Friends-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/prj3_Friends_App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/prj3_Friends_App";
+			};
+			name = Debug;
+		};
+		F83AF0602CD0F2F40070681D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "personal.prj3-Friends-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/prj3_Friends_App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/prj3_Friends_App";
+			};
+			name = Release;
+		};
+		F83AF0622CD0F2F40070681D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "personal.prj3-Friends-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = prj3_Friends_App;
+			};
+			name = Debug;
+		};
+		F83AF0632CD0F2F40070681D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "personal.prj3-Friends-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = prj3_Friends_App;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F83AF0322CD0F2F20070681D /* Build configuration list for PBXProject "prj3_Friends_App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F83AF0592CD0F2F40070681D /* Debug */,
+				F83AF05A2CD0F2F40070681D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F83AF05B2CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F83AF05C2CD0F2F40070681D /* Debug */,
+				F83AF05D2CD0F2F40070681D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F83AF05E2CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F83AF05F2CD0F2F40070681D /* Debug */,
+				F83AF0602CD0F2F40070681D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F83AF0612CD0F2F40070681D /* Build configuration list for PBXNativeTarget "prj3_Friends_AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F83AF0622CD0F2F40070681D /* Debug */,
+				F83AF0632CD0F2F40070681D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CE4144442CDB8F8A00FCD69C /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kishikawakatsumi/KeychainAccess";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+	};
+	rootObject = F83AF02F2CD0F2F20070681D /* Project object */;
+}

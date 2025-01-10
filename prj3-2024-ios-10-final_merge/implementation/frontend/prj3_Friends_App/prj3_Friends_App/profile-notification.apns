@@ -1,0 +1,9 @@
+{
+    "Simulator Target Bundle": "personal.prj3-Friends-App",
+    "aps": {
+        "alert": {
+            "title": "This is a test notification title",
+            "body": "This is a test notification body"
+        }
+    }
+}

@@ -1,0 +1,54 @@
+//
+//  PersonalityTest.txt
+//  prj3_Friends_App
+//
+//  Created by Seraphina Waider on 07.01.25.
+//
+File Header and Imports:
+Lines 1-3: These are like notes for the coders, not actual instructions for the app.
+Line 5: This line is like getting a toolbox that has all the tools to build the app's user interface (UI).
+Data Structures (What information the app uses):
+Line 7: This defines a list of the possible quiz results - like the names of the "Friends" characters.
+Line 11: This describes the "form" of a question, which includes the question text and a list of answers.
+                                        
+Quiz Logic - QuizViewModel (The "Brain" of the Quiz):
+Line 16: This creates the "brain" of the quiz, which keeps everything running and updates the screen.
+Line 17: This keeps track of what question you're on.
+Line 18: This stores which answers you have picked.
+Line 19: This stores your final result, which is a "Friends" character.
+Line 20: This holds the questions that will be asked in the current quiz.
+Line 21: This is a list of all possible quiz questions.
+Line 129: This is like a secret key that links each answer to a specific "Friends" character.
+Line 131: This sets up the quiz at the start - getting questions, resetting answers.
+Line 137: This gets the current question to ask.
+Line 140: This checks to see if you're on the very last question.
+Line 143: This saves your answer after you pick one.
+Line 147: This tells the quiz to go to the next question (or calculate the result).
+Line 155: This figures out which "Friends" character you match the most.
+                                        
+Question Screen - QuestionView (What You See When a Question is Asked):
+Line 168: This creates what you see on the screen when a question appears, it is used for displaying a quiz question.
+Line 169: This connects the screen to the quiz brain.
+Line 171: This tells how the screen will look, i.e. what is displayed.
+Line 172: This makes the view scrollable if needed.
+Line 173: Arranges elements (text and buttons) vertically.
+Line 174: This shows the text of the current question.
+Line 179: This makes the buttons for each answer.
+Line 180: This is a button for an answer option.
+Line 181: Tells the button what to do when it is pressed.
+Line 182: This shows the answer option on each button.
+Line 187: This is the bar that shows you how much you've progressed in the quiz.
+                                        
+Result Screen - ResultView (What You See At the End):
+Line 190: This creates the screen you see when the quiz is done, it is used for displaying the quiz result.
+Line 191: This holds the quiz result that you got.
+Line 193: This tells how the result screen looks.
+Line 194: Arranges elements (text and buttons) vertically.
+Line 195: This shows the title like "You Are Most Like...".
+Line 198: This shows which "Friends" character you are.
+Line 201: This is the fun message that tells you to play again.
+                                        
+Summary (How Everything Works Together):
+Data: The code sets up "containers" to hold the questions, answers, and the final result.
+Logic: The QuizViewModel (quiz brain) manages everything, gives you questions, remembers your answers, and figures out the final result.
+UI: QuestionView displays questions, and ResultView displays the final outcome.

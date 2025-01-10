@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>&quot;Your location is needed to show your position on the map.&quot;</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>&quot;Your location is being used to show your position on the map.&quot;</string>
+</dict>
+</plist>

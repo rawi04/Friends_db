@@ -157,12 +157,9 @@ Full endpoint documentation: [`endpoints_description.md`](implementation/backend
 
 > *This was a group project (team of 5). My personal contributions:*
 
-- SwiftUI frontend screens: `LoginPage`, `RegistrationView`, `HomePage`, `PersonalityTest`
-- `AuthService` — JWT token storage and authenticated request handling
-- `ProfileFetch` — profile data retrieval and caching
-- `GroupsViewModel` — state management for group discovery flow
-- Integration between the MapView and the group search API
-
+- Built the SwiftUI frontend screens: LoginPage, RegistrationView, HomePage, FirstPage, GroupBoardView, MessageView, and related views
+- Integrated the existing REST backend with the iOS frontend - connecting authentication, profile, group, and messaging endpoints to their corresponding UI screens
+- Implemented ProfileFetch for retrieving and displaying user profile data
 ---
 
 ## Team
@@ -173,6 +170,6 @@ Built by iOS-10 at Fontys University of Applied Sciences, Semester 3 (2024).
 
 ## Notes
 
-- This project was developed for educational purposes as part of the Fontys ICT curriculum
+- This project was developed for educational purposes as part of the Fontys IT curriculum
 - The backend uses LoopBack 4, a TypeScript framework for building REST APIs with PostgreSQL
 - Location permissions are required on iOS for the group discovery feature to work

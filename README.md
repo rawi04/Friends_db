@@ -2,6 +2,18 @@
 
 A location-based social iOS application that connects users with nearby friend groups based on personality compatibility. Users take a personality test, get assigned a character type, and are matched with groups within a configurable radius — ensuring each group has one of every personality type.
 
+
+<p align="center">
+  <img src="docs/screenshots/welcome.png" alt="Welcome screen: The One Where You Find Your Friends" width="230" />
+  <img src="docs/screenshots/login.png" alt="Log in screen: The One Where You Come Back" width="230" />
+  <img src="docs/screenshots/register.png" alt="Sign up screen: The One Where You Join The Cast" width="230" />
+</p>
+
+Styled like a 90s sitcom: every screen is an episode ("The One Where You Join
+The Cast"), on a purple apartment wall with a yellow peephole frame and an
+orange couch. The look is drawn in SwiftUI code (`Theme.swift`), so it needs no
+image assets.
+
 Built as a full-stack group project at Fontys University of Applied Sciences (Semester 3, 2024).
 
 ---
@@ -111,16 +123,34 @@ prj3-2024-ios-10-final_merge/
 - Node.js 18, 20, or 22
 - Xcode 15+ (for iOS frontend)
 
-### 1. Start the Database
+### 1. Configure
+
+Secrets live in a `.env` file that git ignores. Copy the template and fill it in:
 
 ```bash
-cd implementation/backend/friends_server
+cd prj3-2024-ios-10-final_merge/implementation/backend/friends_server
+cp .env.example .env
+```
+
+| Variable | What it is |
+|---|---|
+| `JWT_SECRET` | **Required.** Long random string (`openssl rand -hex 32`) used to sign login tokens |
+| `DATABASE_URL` | Hosted PostgreSQL URL (Render, Neon, ...). Leave empty to use Docker |
+| `DATABASE_SSL` | `true` for hosted databases |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Local Docker database |
+| `PORT` | Server port, default `3000` |
+
+Never commit `.env`; only `.env.example` belongs in git.
+
+### 2. Start the Database
+
+```bash
 docker-compose up -d
 ```
 
 This starts a PostgreSQL 15 container on port `5432` and runs the init SQL to create the `friends_db` database and `friends_user` role.
 
-### 2. Run the Backend
+### 3. Run the Backend
 
 ```bash
 npm install
@@ -129,7 +159,7 @@ npm start
 
 The server starts on `http://localhost:3000`. Visit `http://localhost:3000/explorer` for the interactive API explorer.
 
-### 3. Run the iOS App
+### 4. Run the iOS App
 
 Open `implementation/frontend/prj3_Friends_App/prj3_Friends_App.xcodeproj` in Xcode, update the base URL in `Constants.swift` to point to your backend, and run on a simulator or device.
 
@@ -173,3 +203,9 @@ Built by iOS-10 at Fontys University of Applied Sciences, Semester 3 (2024).
 - This project was developed for educational purposes as part of the Fontys IT curriculum
 - The backend uses LoopBack 4, a TypeScript framework for building REST APIs with PostgreSQL
 - Location permissions are required on iOS for the group discovery feature to work
+- The app asks for notification permission after login, not on first launch
+
+<details>
+<summary>Before the redesign</summary>
+<img src="docs/screenshots/before-first-page.png" alt="The old start screen" width="230" />
+</details>

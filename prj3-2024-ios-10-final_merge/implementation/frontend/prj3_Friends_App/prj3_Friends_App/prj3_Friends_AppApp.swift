@@ -16,7 +16,7 @@ struct prj3_Friends_AppApp: App {
     var body: some Scene {
         WindowGroup {
             FirstPageView()
-                .tint(Theme.purple)
+                .tint(Theme.accent)
                 .environmentObject(authService)
                 .onAppear {
                     appDelegate.app = self

@@ -12,43 +12,40 @@ struct RegistrationView: View {
     
     var body: some View {
         ZStack {
-            SitcomBackground()
+            PaperBackground()
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("S01 · E01 · PILOT")
-                        .font(Theme.typewriter(13))
-                        .tracking(2)
-                        .foregroundStyle(Theme.yellow)
-                    EpisodeTitle(words: ["The", "One", "Where", "You", "Join", "The", "Cast"])
+                VStack(alignment: .leading, spacing: 28) {
+                    EpisodeHeader(
+                        episode: "Pilot",
+                        title: "The one where you join.",
+                        subtitle: "You need to be 14 or older."
+                    )
+                    .padding(.bottom, 12)
 
-                    SitcomField(label: "Email address", text: $email_address, contentType: .emailAddress)
+                    UnderlineField(label: "Email address", text: $email_address, contentType: .emailAddress)
                         .keyboardType(.emailAddress)
-                    SitcomField(label: "Password", text: $password, isSecure: true, contentType: .newPassword)
-                    SitcomField(label: "Confirm password", text: $confirm_password, isSecure: true, contentType: .newPassword)
+                    UnderlineField(label: "Password", text: $password, isSecure: true, contentType: .newPassword)
+                    UnderlineField(label: "Confirm password", text: $confirm_password, isSecure: true, contentType: .newPassword)
 
                     DatePicker("Date of birth", selection: $date_of_birth, in: ...Date(), displayedComponents: [.date])
-                        .font(.subheadline.weight(.semibold))
-                        .padding(14)
-                        .background(Theme.yellow)
+                        .font(Theme.body)
                         .foregroundStyle(Theme.ink)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .padding(.vertical, 6)
+                        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
 
                     if !error_message.isEmpty {
-                        Label(error_message, systemImage: "exclamationmark.triangle.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.yellow)
+                        FormError(message: error_message)
                     }
 
-                    Button(isLoading ? "Brewing…" : "Sign up", action: signUp)
-                        .buttonStyle(SitcomButtonStyle())
+                    Button(isLoading ? "Creating account…" : "Create account", action: signUp)
+                        .buttonStyle(InkButtonStyle())
                         .disabled(isLoading)
                 }
                 .padding(28)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .tint(Theme.yellow)
+        .tint(Theme.ink)
         .navigationDestination(isPresented: $isAuthenticated) {
             HomePage()
         }

@@ -18,40 +18,35 @@ struct LoginPage: View {
     
     var body: some View {
         ZStack {
-            SitcomBackground()
+            PaperBackground()
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("S01 · E02")
-                        .font(Theme.typewriter(13))
-                        .tracking(2)
-                        .foregroundStyle(Theme.yellow)
-                    EpisodeTitle(words: ["The", "One", "Where", "You", "Come", "Back"])
-                    Text("Welcome back. Your group saved you a spot on the couch.")
-                        .font(Theme.hand(19))
-                        .foregroundStyle(Theme.cream)
+                VStack(alignment: .leading, spacing: 28) {
+                    EpisodeHeader(
+                        episode: "Episode 2",
+                        title: "The one where you come back.",
+                        subtitle: "Log in to see your group."
+                    )
+                    .padding(.bottom, 12)
 
-                    SitcomField(label: "Email address", text: $email_address, contentType: .emailAddress)
+                    UnderlineField(label: "Email address", text: $email_address, contentType: .emailAddress)
                         .keyboardType(.emailAddress)
-                    SitcomField(label: "Password", text: $password, isSecure: true, contentType: .password)
+                    UnderlineField(label: "Password", text: $password, isSecure: true, contentType: .password)
 
                     if let errorMessage, !errorMessage.isEmpty {
-                        Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.yellow)
+                        FormError(message: errorMessage)
                     }
 
-                    Button(isLoading ? "Brewing…" : "Log in", action: logIn)
-                        .buttonStyle(SitcomButtonStyle())
+                    Button(isLoading ? "Logging in…" : "Log in", action: logIn)
+                        .buttonStyle(InkButtonStyle())
                         .disabled(isLoading || email_address.isEmpty || password.isEmpty)
-                        .opacity(email_address.isEmpty || password.isEmpty ? 0.6 : 1)
+                        .padding(.top, 8)
                 }
                 .padding(28)
                 .padding(.top, 24)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .tint(Theme.yellow)
+        .tint(Theme.ink)
         .navigationDestination(isPresented: $isAuthenticated) {
             HomePage()
         }

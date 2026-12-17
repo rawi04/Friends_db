@@ -29,27 +29,28 @@ struct FirstPageView: View {
 
     private var welcome: some View {
         ZStack {
-            SitcomBackground()
-            VStack(alignment: .leading, spacing: 18) {
-                Text("NOW SHOWING · SEASON 1")
-                    .font(Theme.typewriter(13))
-                    .tracking(2)
-                    .foregroundStyle(Theme.yellow)
-                EpisodeTitle(words: ["The", "One", "Where", "You", "Find", "Your", "Friends"], size: 40)
-                Text("Take the personality test, find a group nearby and meet up for coffee.")
-                    .font(Theme.hand(20))
-                    .foregroundStyle(Theme.cream)
+            PaperBackground()
+            VStack(alignment: .leading, spacing: 0) {
+                Text("FRIENDS")
+                    .font(.system(size: 13, weight: .bold))
+                    .tracking(4)
+                    .foregroundStyle(Theme.ink)
                 Spacer()
-                CouchView().frame(maxWidth: .infinity)
+                EpisodeHeader(
+                    episode: "Season 1 · Episode 1",
+                    title: "The one where you find your people.",
+                    subtitle: "Take a short personality test. We match you with a group nearby that still needs someone like you."
+                )
+                Spacer()
                 VStack(spacing: 12) {
+                    NavigationLink("Create account") { RegistrationView() }
+                        .buttonStyle(InkButtonStyle())
                     NavigationLink("Log in") { LoginPage() }
-                        .buttonStyle(SitcomButtonStyle())
-                    NavigationLink("Join the cast") { RegistrationView() }
-                        .buttonStyle(SitcomButtonStyle(kind: .secondary))
+                        .buttonStyle(InkButtonStyle(kind: .secondary))
                 }
             }
             .padding(.horizontal, 28)
-            .padding(.vertical, 32)
+            .padding(.vertical, 24)
         }
     }
 

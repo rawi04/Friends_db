@@ -1,187 +1,143 @@
-# Friends App
+<div align="center">
 
-A location-based social iOS application that connects users with nearby friend groups based on personality compatibility. Users take a personality test, get assigned a character type, and are matched with groups within a configurable radius — ensuring each group has one of every personality type.
+# Friends
 
+**Find your people nearby.** A location-based iOS app that matches you with a
+small group of people around you, based on personality.
 
-<p align="center">
-  <img src="docs/screenshots/welcome.png" alt="Welcome screen: The One Where You Find Your Friends" width="230" />
-  <img src="docs/screenshots/login.png" alt="Log in screen: The One Where You Come Back" width="230" />
-  <img src="docs/screenshots/register.png" alt="Sign up screen: The One Where You Join The Cast" width="230" />
-</p>
+Swift · SwiftUI · MapKit · LoopBack 4 · PostgreSQL · Docker
 
-Styled like a 90s sitcom: every screen is an episode ("The One Where You Join
-The Cast"), on a purple apartment wall with a yellow peephole frame and an
-orange couch. The look is drawn in SwiftUI code (`Theme.swift`), so it needs no
-image assets.
+<img src="docs/screenshots/welcome.png" alt="Welcome screen" width="250" />&nbsp;
+<img src="docs/screenshots/register.png" alt="Create account screen" width="250" />&nbsp;
+<img src="docs/screenshots/welcome-dark.png" alt="Welcome screen in dark mode" width="250" />
 
-Built as a full-stack group project at Fontys University of Applied Sciences (Semester 3, 2024).
+</div>
 
----
+## How it works
 
-## What It Does
+1. **Take the personality test.** A short quiz assigns you one of six character types.
+2. **Get matched.** The app looks for groups within 10 km that still need your type.
+   Every group has one person of each type.
+3. **Meet up.** Chat with your group on its board, browse members' profiles and
+   plan to meet. No match nearby? Start a new group at your location.
 
-- Users register, complete a **personality test**, and are assigned a character type
-- The app searches for **nearby groups** (within a 10km radius) that still have an open slot for the user's character
-- If no suitable group exists, the user can **create a new one** at their current location
-- Groups have a **shared chat board** for members to communicate
-- Users can **browse member profiles**, update their own profile, and upload a profile picture
+Built as a full-stack group project at Fontys University of Applied Sciences
+(Semester 3, 2024).
 
----
+## Highlights
 
-## Tech Stack
+- **Group matching.** `GroupSearchingService` keeps groups within 10 km
+  (Haversine formula), drops groups where your type is taken, prefers the
+  fullest group to fill groups first, and breaks ties by distance.
+- **Map.** MapKit shows nearby groups around your GPS location.
+- **Auth.** Passwords hashed with bcrypt; protected endpoints need a JWT bearer
+  token.
+- **Design.** Editorial look: serif headlines, warm paper, sharp corners, light
+  and dark mode. Every screen is titled like a sitcom episode ("The one where you
+  join."). The design is plain SwiftUI code in `Theme.swift`, with no image assets.
 
-| Layer | Technology |
-|---|---|
-| iOS Frontend | Swift, SwiftUI, MapKit |
-| Backend | Node.js, TypeScript, LoopBack 4 |
-| Database | PostgreSQL 15 |
-| Auth | JWT + bcrypt |
-| Containerization | Docker, Docker Compose |
-| API Style | REST |
+## Quick start
 
----
+You need Docker, Node.js 18, 20 or 22, and Xcode.
+
+```bash
+git clone https://github.com/rawi04/Friends_db.git
+cd Friends_db/prj3-2024-ios-10-final_merge/implementation/backend/friends_server
+
+cp .env.example .env          # then set JWT_SECRET (see below)
+docker-compose up -d          # PostgreSQL 15 on port 5432
+npm install
+npm run migrate               # create the tables
+npm start                     # http://localhost:3000, API explorer at /explorer
+```
+
+Then open
+`prj3-2024-ios-10-final_merge/implementation/frontend/prj3_Friends_App/prj3_Friends_App.xcodeproj`,
+set `Constants.server` to `http://localhost:3000`, and run on an iPhone simulator.
+
+### Configuration
+
+Secrets live in `friends_server/.env`, which git ignores. Only `.env.example`
+is committed.
+
+| Variable | Default | What it is |
+|---|---|---|
+| `JWT_SECRET` | none | **Required.** Long random string (`openssl rand -hex 32`) that signs login tokens |
+| `DATABASE_URL` | empty | Hosted PostgreSQL URL (Render, Neon, …). Empty uses the local Docker database |
+| `DATABASE_SSL` | `false` | `true` for hosted databases |
+| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `friends_user`, `friends_password`, `friends_db` | Local database, created by `initsql/init.sql` |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD` | `postgres`, none | Superuser of the Docker container |
+| `PORT` | `3000` | Server port |
 
 ## Architecture
 
 ```
-┌─────────────────────┐        REST API        ┌──────────────────────────┐
-│   iOS App (Swift)   │ ─────────────────────► │  LoopBack 4 Server (TS)  │
-│                     │                         │                          │
-│  - SwiftUI Views    │                         │  Controllers             │
-│  - MapKit           │ ◄───────────────────── │  Services                │
-│  - JWT Auth         │      JSON responses     │  Repositories            │
-└─────────────────────┘                         └────────────┬─────────────┘
-                                                             │
-                                                             ▼
-                                                  ┌──────────────────────┐
-                                                  │   PostgreSQL 15       │
-                                                  │   (Docker container)  │
-                                                  └──────────────────────┘
+┌──────────────────────┐   REST + JWT    ┌───────────────────────────┐
+│  iOS app (SwiftUI)   │ ──────────────► │  LoopBack 4 server (TS)   │
+│  views, MapKit,      │ ◄────────────── │  controllers → services   │
+│  auth services       │      JSON       │  → repositories           │
+└──────────────────────┘                 └─────────────┬─────────────┘
+                                                       ▼
+                                             ┌───────────────────┐
+                                             │  PostgreSQL 15    │
+                                             └───────────────────┘
 ```
 
-**Backend structure follows a layered pattern:**
-- **Controllers** — handle HTTP requests and route logic
-- **Services** — business logic (group matching, coordinate calculations, password hashing, JWT)
-- **Repositories** — data access layer via LoopBack's repository pattern
-- **DTOs** — typed request/response models separating API contracts from DB models
+- **Controllers** handle HTTP requests.
+- **Services** hold the business logic: matching, coordinates, hashing, JWT.
+- **Repositories** access the database through LoopBack's repository pattern.
+- **DTOs** keep API contracts separate from database models.
 
----
-
-## Key Features & Logic
-
-### Group Matching Algorithm
-The `GroupSearchingService` handles the core matching logic:
-1. Filters all groups to those within **10km** of the user's coordinates (using the Haversine formula)
-2. From those, removes any group where the user's character type is already taken
-3. From remaining candidates, selects the group with the **most members** (to fill groups before creating new ones)
-4. If multiple groups tie on member count, picks the **closest** one
-
-### Location-Based Search
-- Uses device GPS via `LocationManager`
-- Groups are pinned to coordinates on creation
-- `MapViewController` renders nearby groups on an interactive map
-
-### Authentication
-- Registration validates email format, password strength, and minimum age
-- Passwords hashed with **bcrypt**
-- All protected endpoints require a **JWT Bearer token** obtained at login
-
----
-
-## Project Structure
+<details>
+<summary>Project structure</summary>
 
 ```
 prj3-2024-ios-10-final_merge/
-├── implementation/
-│   ├── backend/
-│   │   └── friends_server/
-│   │       ├── src/
-│   │       │   ├── controllers/     # REST endpoint handlers
-│   │       │   ├── services/        # Business logic
-│   │       │   ├── repositories/    # DB access layer
-│   │       │   ├── models/          # LoopBack entity models
-│   │       │   └── dtos/            # Request/response types
-│   │       ├── initsql/             # DB init scripts
-│   │       └── docker-compose.yml
-│   └── frontend/
-│       └── prj3_Friends_App/
-│           ├── Controllers/         # UIKit controllers (MapView)
-│           ├── Models/              # Data models & ViewModels
-│           ├── Messages/            # Group chat views
-│           ├── Views/               # SwiftUI screens
-│           └── auth services/       # Auth & profile networking
-└── analysis/
-    └── documentation/               # Use cases, domain model, user stories
+├── analysis/documentation/      use cases, domain model, user stories
+└── implementation/
+    ├── backend/friends_server/
+    │   ├── src/controllers/     REST endpoints
+    │   ├── src/services/        business logic
+    │   ├── src/repositories/    data access
+    │   ├── src/models/          database entities
+    │   ├── src/dtos/            request and response types
+    │   ├── initsql/             database setup scripts
+    │   ├── docker-compose.yml
+    │   └── .env.example
+    └── frontend/prj3_Friends_App/prj3_Friends_App/
+        ├── Theme.swift          colours, type, buttons, fields
+        ├── Views/               welcome screen
+        ├── Models/              data models and view models
+        ├── Controllers/         map (UIKit)
+        ├── Messages/            group board
+        └── auth services/       auth and profile networking
 ```
 
----
+</details>
 
-## Getting Started
+## API
 
-### Prerequisites
-- Docker & Docker Compose
-- Node.js 18, 20, or 22
-- Xcode 15+ (for iOS frontend)
-
-### 1. Configure
-
-Secrets live in a `.env` file that git ignores. Copy the template and fill it in:
-
-```bash
-cd prj3-2024-ios-10-final_merge/implementation/backend/friends_server
-cp .env.example .env
-```
-
-| Variable | What it is |
-|---|---|
-| `JWT_SECRET` | **Required.** Long random string (`openssl rand -hex 32`) used to sign login tokens |
-| `DATABASE_URL` | Hosted PostgreSQL URL (Render, Neon, ...). Leave empty to use Docker |
-| `DATABASE_SSL` | `true` for hosted databases |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Local Docker database |
-| `PORT` | Server port, default `3000` |
-
-Never commit `.env`; only `.env.example` belongs in git.
-
-### 2. Start the Database
-
-```bash
-docker-compose up -d
-```
-
-This starts a PostgreSQL 15 container on port `5432` and runs the init SQL to create the `friends_db` database and `friends_user` role.
-
-### 3. Run the Backend
-
-```bash
-npm install
-npm start
-```
-
-The server starts on `http://localhost:3000`. Visit `http://localhost:3000/explorer` for the interactive API explorer.
-
-### 4. Run the iOS App
-
-Open `implementation/frontend/prj3_Friends_App/prj3_Friends_App.xcodeproj` in Xcode, update the base URL in `Constants.swift` to point to your backend, and run on a simulator or device.
-
----
-
-## API Overview
-
-| Method | Endpoint | Description |
+| Method | Endpoint | What it does |
 |---|---|---|
-| POST | `/register` | Create a new account |
-| POST | `/login` | Authenticate and receive JWT |
-| POST | `/profile` | Create user profile + character |
-| GET | `/profile/{id}` | Fetch a user's profile |
-| GET | `/groups/search` | Find compatible nearby groups |
-| POST | `/groups` | Create a new group |
-| POST | `/groups/{id}/join` | Join an existing group |
-| GET | `/groups/{id}/messages` | Fetch group chat messages |
-| POST | `/groups/{id}/messages` | Post a message to group chat |
+| POST | `/register` | Create an account |
+| POST | `/login` | Log in and receive a JWT |
+| POST | `/profile` | Create a profile and character type |
+| GET | `/profile/{id}` | Get a profile |
+| GET | `/groups/search` | Find a matching group nearby |
+| POST | `/groups` | Create a group |
+| POST | `/groups/{id}/join` | Join a group |
+| GET | `/groups/{id}/messages` | Read the group board |
+| POST | `/groups/{id}/messages` | Post to the group board |
 
-Full endpoint documentation: [`endpoints_description.md`](implementation/backend/friends_server/endpoints_description.md)
+Full details: [`endpoints_description.md`](prj3-2024-ios-10-final_merge/implementation/backend/friends_server/endpoints_description.md)
 
----
+## Status
+
+- The iOS app builds with current Xcode; the welcome, log-in and sign-up
+  screens are redesigned.
+- `Constants.server` still points to the old hosted server, which may be
+  offline: point it at your local server.
+- Some profile endpoints still have their JWT check commented out.
 
 ## My Contributions
 
@@ -190,22 +146,13 @@ Full endpoint documentation: [`endpoints_description.md`](implementation/backend
 - Built the SwiftUI frontend screens: LoginPage, RegistrationView, HomePage, FirstPage, GroupBoardView, MessageView, and related views
 - Integrated the existing REST backend with the iOS frontend - connecting authentication, profile, group, and messaging endpoints to their corresponding UI screens
 - Implemented ProfileFetch for retrieving and displaying user profile data
----
 
 ## Team
 
-Built by iOS-10 at Fontys University of Applied Sciences, Semester 3 (2024).
-
----
-
-## Notes
-
-- This project was developed for educational purposes as part of the Fontys IT curriculum
-- The backend uses LoopBack 4, a TypeScript framework for building REST APIs with PostgreSQL
-- Location permissions are required on iOS for the group discovery feature to work
-- The app asks for notification permission after login, not on first launch
+Built by team iOS-10 at Fontys University of Applied Sciences, Semester 3
+(2024), for educational purposes.
 
 <details>
 <summary>Before the redesign</summary>
-<img src="docs/screenshots/before-first-page.png" alt="The old start screen" width="230" />
+<img src="docs/screenshots/before-first-page.png" alt="The old start screen" width="250" />
 </details>

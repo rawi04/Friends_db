@@ -4,3 +4,10 @@ node_modules/
 *.xcuserstate
 xcuserdata/
 DerivedData/
+
+# Secrets: any env file except the template
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

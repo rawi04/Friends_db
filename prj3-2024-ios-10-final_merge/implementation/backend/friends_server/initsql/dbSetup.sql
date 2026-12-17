@@ -1,6 +1,8 @@
+-- The admin user only owns the default images. Its password is not a valid
+-- hash, so nobody can log in as admin.
 INSERT INTO "User" (username, password, email) 
 VALUES
-    ('admin', 'adminpassword', 'admin@example.com')
+    ('admin', '!login-disabled', 'admin@example.com')
 ON CONFLICT (username) DO NOTHING;
 
 WITH admin AS (

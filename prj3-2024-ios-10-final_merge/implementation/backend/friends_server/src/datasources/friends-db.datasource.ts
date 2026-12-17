@@ -1,11 +1,16 @@
 import {inject, lifeCycleObserver, LifeCycleObserver} from '@loopback/core';
 import {juggler} from '@loopback/repository';
 
+// Database settings come from the environment, never from source code.
+// DATABASE_URL wins; otherwise the local docker-compose database is used.
+const env = process.env;
 const config = {
-  name: 'friends_db_pm8c',
+  name: 'friends_db',
   connector: 'postgresql',
-  url: 'postgresql://friends_db_pm8c_user:REMOVED@dpg-ctug0frv2p9s738ram30-a.frankfurt-postgres.render.com/friends_db_pm8c',
-  ssl: true
+  url:
+    env.DATABASE_URL ??
+    `postgresql://${env.POSTGRES_USER ?? 'postgres'}:${env.POSTGRES_PASSWORD ?? 'postgres'}@${env.POSTGRES_HOST ?? 'localhost'}:${env.POSTGRES_PORT ?? '5432'}/${env.POSTGRES_DB ?? 'friends'}`,
+  ssl: env.DATABASE_SSL === 'true' ? {rejectUnauthorized: false} : false,
 };
 
 // Observe application's life cycle to disconnect the datasource when

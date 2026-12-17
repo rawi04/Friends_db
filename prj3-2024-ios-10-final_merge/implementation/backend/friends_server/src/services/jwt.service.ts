@@ -8,7 +8,14 @@ import {FriendsUserRepository} from '../repositories';
 
 @injectable({scope: BindingScope.TRANSIENT})
 export class JwtService {
-  private secret: string = 'secret';
+  private get secret(): string {
+    // A hard-coded secret would let anyone forge tokens, so it must be set
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      throw new HttpErrors.InternalServerError('JWT_SECRET is not set');
+    }
+    return secret;
+  }
 
   constructor(
     @repository(FriendsUserRepository)

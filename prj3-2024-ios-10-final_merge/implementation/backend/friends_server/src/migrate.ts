@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import {FriendsServerApplication} from './application';
 
 export async function migrate(args: string[]) {

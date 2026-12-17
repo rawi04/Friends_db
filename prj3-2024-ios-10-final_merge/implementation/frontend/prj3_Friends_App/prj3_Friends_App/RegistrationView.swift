@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RegistrationView: View {
-    @Environment(\.presentationMode) var presentationMode
+    @State private var isLoading = false
     @State private var email_address = ""
     @State private var password = ""
     @State private var confirm_password = ""
@@ -11,171 +11,96 @@ struct RegistrationView: View {
     @StateObject private var authService = AuthService()
     
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Image("friendWall")
-                    .resizable()
-                    .edgesIgnoringSafeArea(.all)
-                
-                VStack(spacing: 20) {
-                    // Back button
-                    VStack {
-                        HStack {
-                            Button(action: {
-                                presentationMode.wrappedValue.dismiss()
-                            }) {
-                                Image("back_button")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 35)
-                                    .padding(.horizontal, 25)
-                                    .padding(.top, 55)
-                            }
-                            Spacer()
-                                .navigationBarBackButtonHidden(true)
-                        }
-                        Spacer()
-                        
-                        // Email Field
-                        TextField("Email Address", text: $email_address)
-                            .padding(15)
-                            .background(Color.white)
-                            .foregroundColor(Color.black)
-                            .cornerRadius(17)
-                            .frame(maxWidth: .infinity)
-                            .padding(.horizontal, 25)
-                            .fontWeight(.medium)
-                            .padding(.bottom, 1)
-                            .textInputAutocapitalization(.never)
-                        
-                        // Password Field
-                        SecureField("Password", text: $password)
-                            .padding()
-                            .background(Color.white)
-                            .cornerRadius(17)
-                            .fontWeight(.medium)
-                            .frame(maxWidth: .infinity)
-                            .padding(.horizontal, 25)
-                            .padding(.top, 10)
-                            .padding(.bottom, 1)
-                            .textContentType(.none)
-                            .textInputAutocapitalization(.never)
-                        
-                        
-                        // Confirm Password Field
-                        SecureField("Confirm Password", text: $confirm_password)
-                            .padding()
-                            .background(Color.white)
-                            .cornerRadius(17)
-                            .fontWeight(.medium)
-                            .frame(maxWidth: .infinity)
-                            .padding(.horizontal, 25)
-                            .padding(.top, 10)
-                            .padding(.bottom, 10)
-                            .textContentType(.none)
-                            .textInputAutocapitalization(.never)
-                        
-                        // Date Picker
-                        DatePicker(
-                            "Date Of Birth",
-                            selection: $date_of_birth,
-                            in: ...Date(),
-                            displayedComponents: [.date]
-                        )
-                        .padding()
-                        .background(Color(red: 228/255, green: 202/255, blue: 47/255))
-                        .foregroundColor(.black)
-                        .cornerRadius(17)
-                        .frame(maxWidth: .infinity)
-                        .padding(.horizontal, 25)
-                        .fontWeight(.semibold)
-                        
-                        // Error Message
-                        Text(error_message)
-                            .font(.callout)
-                            .fontWeight(.medium)
-                            .foregroundStyle(.red)
-                            .padding(.top, 5)
-                            .padding(.bottom, 5)
-                        
-                    }
-                    
-                    Button(action: {
-                        if confirm_password != password {
-                            error_message = "Password does not match"
-                            return
-                        }
-                        
-                        guard checkEmail(email: email_address) else {
-                            error_message = "Invalid email format"
-                            return
-                        }
-                        
-                        guard checkAge(date: date_of_birth) else {
-                            error_message = "You must be older than 14"
-                            return
-                        }
-                        
-                        error_message = ""
-                        
-                        let backendURL = URL(string: Constants.server + "/register")!
-                        var request = URLRequest(url: backendURL)
-                        request.httpMethod = "POST"
-                        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-                        
-                        do {
-                            let dateOnlyString = date_of_birth.formatted(.iso8601.year().month().day())
-                            let json = try JSONEncoder().encode(["email": email_address.lowercased(), "password": password, "dob": dateOnlyString])
-                            request.httpBody = json
-                        } catch {
-                            error_message = "An error occurred during registration."
-                            return
-                        }
-                        
-                        URLSession.shared.dataTask(with: request) { data, response, error in
-                            if let error {
-                                print(error)
-                                return
-                            }
-                            
-                            if let httpResponse = response as? HTTPURLResponse {
-                                if httpResponse.statusCode == 200 {
-                                    authService.loginUser(email_address: email_address, password: password) { success in
-                                        if success {
-                                            //temp until profile page is there
-                                            ProfileFetch().createProfile()
-                                            
-                                            isAuthenticated = true
-                                        } else {
-                                            error_message = authService.errorMessage ?? "Cannot authenticate user"
-                                        }
-                                    }
-                                } else {
-                                    error_message = "Error: \(httpResponse.statusCode)"
-                                }
-                            }
-                        }.resume()
+        ZStack {
+            SitcomBackground()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("S01 · E01 · PILOT")
+                        .font(Theme.typewriter(13))
+                        .tracking(2)
+                        .foregroundStyle(Theme.yellow)
+                    EpisodeTitle(words: ["The", "One", "Where", "You", "Join", "The", "Cast"])
 
-                    }) {
-                        Text("Sign Up")
-                            .frame(width: 162, height: 13)
-                            .padding()
-                            .background(Color.white)
-                            .foregroundColor(.black)
-                            .cornerRadius(25)
-                            .fontWeight(.semibold)
-                            .font(.title3)
+                    SitcomField(label: "Email address", text: $email_address, contentType: .emailAddress)
+                        .keyboardType(.emailAddress)
+                    SitcomField(label: "Password", text: $password, isSecure: true, contentType: .newPassword)
+                    SitcomField(label: "Confirm password", text: $confirm_password, isSecure: true, contentType: .newPassword)
+
+                    DatePicker("Date of birth", selection: $date_of_birth, in: ...Date(), displayedComponents: [.date])
+                        .font(.subheadline.weight(.semibold))
+                        .padding(14)
+                        .background(Theme.yellow)
+                        .foregroundStyle(Theme.ink)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                    if !error_message.isEmpty {
+                        Label(error_message, systemImage: "exclamationmark.triangle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.yellow)
                     }
-                    .padding(.bottom, 46)
-                    
+
+                    Button(isLoading ? "Brewing…" : "Sign up", action: signUp)
+                        .buttonStyle(SitcomButtonStyle())
+                        .disabled(isLoading)
                 }
-            }
-            .navigationDestination(isPresented: $isAuthenticated) {
-                HomePage()
+                .padding(28)
             }
         }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .tint(Theme.yellow)
+        .navigationDestination(isPresented: $isAuthenticated) {
+            HomePage()
+        }
     }
-    
+
+    private func signUp() {
+        if confirm_password != password {
+            error_message = "Passwords do not match"
+            return
+        }
+        guard checkEmail(email: email_address) else {
+            error_message = "Invalid email format"
+            return
+        }
+        guard checkAge(date: date_of_birth) else {
+            error_message = "You must be older than 14"
+            return
+        }
+        error_message = ""
+
+        var request = URLRequest(url: URL(string: Constants.server + "/register")!)
+        request.httpMethod = "POST"
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        let dateOnlyString = date_of_birth.formatted(.iso8601.year().month().day())
+        request.httpBody = try? JSONEncoder().encode(["email": email_address.lowercased(), "password": password, "dob": dateOnlyString])
+
+        isLoading = true
+        URLSession.shared.dataTask(with: request) { _, response, error in
+            // UI state may only change on the main thread
+            DispatchQueue.main.async {
+                isLoading = false
+                if let error {
+                    error_message = "Could not reach the server: \(error.localizedDescription)"
+                    return
+                }
+                guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+                    let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+                    error_message = "Sign up failed (\(code))"
+                    return
+                }
+                authService.loginUser(email_address: email_address, password: password) { success in
+                    if success {
+                        ProfileFetch().createProfile()
+                        isAuthenticated = true
+                    } else {
+                        error_message = authService.errorMessage ?? "Cannot authenticate user"
+                    }
+                }
+            }
+        }.resume()
+    }
+
     func checkEmail(email: String) -> Bool {
         return email.contains("@") && !email.isEmpty
     }

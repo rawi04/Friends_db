@@ -16,17 +16,10 @@ struct prj3_Friends_AppApp: App {
     var body: some Scene {
         WindowGroup {
             FirstPageView()
-            //HomePage()
+                .tint(Theme.purple)
                 .environmentObject(authService)
                 .onAppear {
                     appDelegate.app = self
-                    Task {
-                        do {
-                            try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
-                        } catch {
-                            print("Request authorization error")
-                        }
-                    }
                     authService.initialise()
                 }
         }
